@@ -1,12 +1,12 @@
 {
-  "name": "Smart Study & Quiz",
-  "short_name": "Study Quiz",
-  "description": "A mobile-friendly study, quiz, flashcard and notes app.",
+  "name": "स्मार्ट अध्ययन र क्विज",
+  "short_name": "अध्ययन",
+  "description": "नेपाली भाषामा अफलाइन अध्ययन, क्विज, फ्ल्यासकार्ड र नोट एप।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#111827",
+  "background_color": "#080e1b",
+  "theme_color": "#080e1b",
   "icons": [
     {
       "src": "./icon.svg",
