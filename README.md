@@ -4,7 +4,7 @@ A mobile-friendly, offline-first study and quiz app. No login, signup, account, 
 
 ## Features
 
-- Multiple-choice quizzes with instant feedback and explanations
+- Offline AI Answer Finder searches saved quiz questions, correct answers, explanations, flashcards and notes\n- Clearly reports when no matching saved answer is found; it does not invent answers\n- Multiple-choice quizzes with instant feedback and explanations
 - Add and delete questions with four answer choices
 - Flashcards with tap-to-flip answers
 - Personal study notes
@@ -17,7 +17,7 @@ A mobile-friendly, offline-first study and quiz app. No login, signup, account, 
 
 ## Offline use
 
-The app itself uses only local HTML, CSS and JavaScript. It has no external scripts, stylesheets, libraries, APIs, or network requests in its main app code.
+The app itself uses only local HTML, CSS and JavaScript. It has no external scripts, stylesheets, libraries, APIs, or network requests in its main app code. The Offline AI Answer Finder searches the study content stored in this app on your device. It is a local search/retrieval feature, not a large generative AI model, so it can only answer from material you have added or that came with the app.
 
 To use it without internet:
 1. Download the repository as a ZIP while online and extract it on your device, or save the app files locally.
@@ -32,7 +32,7 @@ Questions, notes, flashcards and progress are stored in the browser's local stor
 
 ## Project files
 
-- `index.html`: app interface and all study features
+- `index.html`: app interface, study features and offline answer search
 - `manifest.webmanifest`: install metadata
 - `sw.js`: optional offline app-shell cache for HTTPS/PWA use
 - `icon.svg`: app icon
