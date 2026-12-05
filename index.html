@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">\n<meta name="description" content="नेपाली भाषामा अफलाइन अध्ययन, क्विज, फ्ल्यासकार्ड र नोट एप।">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="नेपाली भाषामा अफलाइन अध्ययन, क्विज, फ्ल्यासकार्ड र नोट एप।">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>स्मार्ट अध्ययन र क्विज</title>
@@ -16,12 +17,52 @@ button,.tab{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weig
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel),#121a2c);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px #0002}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted)}.big{font-size:2rem;font-weight:800;letter-spacing:-.04em}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 label{display:block;font-size:.9rem;color:var(--muted);margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0c1425;color:var(--text);padding:12px;font:inherit}textarea{min-height:105px;resize:vertical}.field{min-width:0;flex:1}form button{margin-top:14px}.hidden{display:none!important}.option{display:block;width:100%;text-align:left;margin:9px 0;background:#202c46;border:1px solid var(--line);white-space:normal}.option.selected{outline:2px solid var(--accent)}.correct{border-color:var(--accent2);background:#153b3a}.wrong{border-color:var(--danger);background:#432432}.progress{height:9px;border-radius:99px;background:#27334d;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--accent2);width:0;transition:width .25s}.stat{font-size:.85rem;color:var(--muted)}.notice{padding:12px;border-radius:12px;background:#172b37;color:#b8f5e8;margin-top:12px}.flash{min-height:190px;display:grid;place-items:center;text-align:center;padding:25px;cursor:pointer;background:linear-gradient(135deg,#25345a,#1c2740);border-radius:16px;border:1px solid #40547d}.flash strong{font-size:1.25rem}.list{padding-left:20px}.list li{margin:8px 0;overflow-wrap:anywhere}.footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px}
 @media(min-width:760px){.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}} 
+
+/* Visual refresh: clearer hierarchy, touch-friendly controls and mobile spacing */
+:root{--bg:#080e1b;--panel:#111c31;--panel2:#1b2a45;--text:#f4f7ff;--muted:#aebbd3;--accent:#9bb5ff;--accent2:#55dfc2;--danger:#ff8796;--line:#30415f;--glow:#7c9cff22}
+body{background:radial-gradient(ellipse at 12% 0%,#24365b 0,transparent 38%),radial-gradient(ellipse at 95% 22%,#173b43 0,transparent 30%),linear-gradient(145deg,#080e1b,#0d1729 58%,#0a1322);letter-spacing:.005em}
+header{padding-top:30px;padding-bottom:20px}
+header h1{line-height:1.15;text-shadow:0 8px 30px #7c9cff30}
+header p{font-size:.98rem;line-height:1.7}
+main{padding-bottom:56px}
+.tabs{gap:9px;padding:12px 4px 17px;background:#0a1222eF;border-bottom:1px solid #293954;scrollbar-width:thin}
+button,.tab{min-height:46px;border:1px solid transparent;border-radius:14px;transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:active,.tab:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.flash:focus-visible{outline:3px solid #9bb5ff;outline-offset:2px}
+.tab{background:#17243b;border-color:#2c3d5c}
+.tab.active,.primary{background:linear-gradient(135deg,#a9beff,#7f9dff);color:#0b1530;box-shadow:0 7px 22px #7798ff30}
+.secondary{border-color:#344866;background:#1a2943}
+.danger{background:#482738;border-color:#794050;color:#ffe4e8}
+.card{background:linear-gradient(145deg,#14213aee,#101a2eee);border:1px solid #314362;border-radius:21px;padding:clamp(16px,3vw,23px);box-shadow:0 14px 36px #0003, inset 0 1px #ffffff08}
+.card h2{font-size:1.22rem;letter-spacing:-.02em}
+.card h3{font-size:1.05rem;line-height:1.45}
+.grid{gap:13px}
+.grid>.card:first-child .big{color:#b5c8ff}
+.big{font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,7vw,2.35rem)}
+label{font-weight:650;color:#c3cee3;margin-top:15px}
+input,select,textarea{background:#0b1527;border:1px solid #344765;border-radius:13px;min-height:47px}
+textarea{min-height:116px;line-height:1.65}
+input::placeholder,textarea::placeholder{color:#8291ad}
+.option{min-height:52px;padding:13px 15px;border-color:#344866;background:#1a2943;line-height:1.5}
+.option.correct{background:#153d3a;border-color:#55dfc2}
+.option.wrong{background:#452637;border-color:#ff8796}
+.progress{height:10px;background:#263752;border-radius:99px}
+.progress span{background:linear-gradient(90deg,#55dfc2,#a5f2dc);border-radius:99px}
+.notice{background:linear-gradient(120deg,#163c3b,#173044);border:1px solid #28665d;color:#d6fff4;line-height:1.7}
+.flash{min-height:220px;margin-top:10px;border-radius:20px;background:radial-gradient(circle at 20% 15%,#3b5285,#24375e 48%,#182943);border:1px solid #5874a8;box-shadow:inset 0 1px #ffffff16,0 14px 30px #0003;user-select:none}
+.flash strong{font-size:clamp(1.15rem,4vw,1.45rem);line-height:1.55}
+.stat{line-height:1.55}
+.footer{padding:30px 12px 12px;line-height:1.7}
+@media(hover:hover){button:hover,.tab:hover{border-color:#819bce;filter:brightness(1.08)}.card:hover{border-color:#425a7e}}
+@media(max-width:520px){header{padding:23px 15px 16px}main{padding-left:12px;padding-right:12px}.tabs{margin:0 -2px}.tabs button{padding:10px 13px;font-size:.9rem}.card{border-radius:18px}.row button{flex:1}.layout .row button{flex:1 1 140px}.big{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <header><h1>📘 स्मार्ट अध्ययन र क्विज</h1><p>हरेक दिन सिकौँ, अभ्यास गरौँ र आफ्नो प्रगति हेरौँ।</p></header>
 <main>
-<nav class="tabs" aria-label="Main navigation">
+<nav class="tabs" aria-label="मुख्य मेनु">
 <button class="tab active" data-page="home">मुख्य पृष्ठ</button><button class="tab" data-page="answer">उत्तर खोजी</button><button class="tab" data-page="quiz">क्विज</button><button class="tab" data-page="cards">फ्ल्यासकार्ड</button><button class="tab" data-page="notes">मेरा नोटहरू</button><button class="tab" data-page="manage">प्रश्न थप्नुहोस्</button>
 </nav>
 <section id="home" class="page">
@@ -43,42 +84,42 @@ label{display:block;font-size:.9rem;color:var(--muted);margin:12px 0 5px}input,s
 <form id="answerForm">
 <label for="answerQuery">तपाईंको प्रश्न</label>
 <textarea id="answerQuery" required placeholder="आफ्नो पाठ वा नोटमा भएका शब्द प्रयोग गरेर प्रश्न लेख्नुहोस्..."></textarea>
-<div class="row between" style="margin-top:10px"><span class="stat" id="answerLibraryCount">Searching your local study library</span><button class="primary" type="submit">उत्तर खोज्नुहोस्</button></div>
+<div class="row between" style="margin-top:10px"><span class="stat" id="answerLibraryCount">तपाईंको सुरक्षित अध्ययन सामग्री खोजिँदैछ</span><button class="primary" type="submit">उत्तर खोज्नुहोस्</button></div>
 </form>
 <div id="answerResults" aria-live="polite" style="margin-top:16px"><p class="muted">उत्तर र त्यसको स्रोत यहाँ देखिनेछ।</p></div>
 </div>
 </section>
 <section id="quiz" class="page hidden">
-<div class="card"><div class="row between"><div><h2>अभ्यास क्विज</h2><div class="stat" id="quizMeta">सुरु गर्न विषय छान्नुहोस्।</div></div><button class="secondary" id="newQuiz">नयाँ क्विज</button></div><label for="quizSubject">विषय</label><select id="quizSubject"></select><div class="progress"><span id="quizProgress"></span></div><div id="quizArea"><p class="muted">Select a subject and press नयाँ क्विज.</p></div></div>
+<div class="card"><div class="row between"><div><h2>अभ्यास क्विज</h2><div class="stat" id="quizMeta">सुरु गर्न विषय छान्नुहोस्।</div></div><button class="secondary" id="newQuiz">नयाँ क्विज</button></div><label for="quizSubject">विषय</label><select id="quizSubject"></select><div class="progress"><span id="quizProgress"></span></div><div id="quizArea"><p class="muted">विषय छानेर नयाँ क्विज थिच्नुहोस्।</p></div></div>
 </section>
 <section id="cards" class="page hidden">
-<div class="card"><h2>फ्ल्यासकार्ड</h2><label for="cardSubject">विषय</label><select id="cardSubject"></select><div class="flash" id="flashCard" tabindex="0" role="button" aria-label="Flip flashcard"><div><div class="stat" id="cardHint">थिचेर उत्तर हेर्नुहोस्</div><strong id="cardText">अहिलेसम्म फ्ल्यासकार्ड छैन</strong></div></div><div class="row between" style="margin-top:12px"><button class="secondary" id="prevCard">अघिल्लो</button><span class="stat" id="cardCount">0 / 0</span><button class="primary" id="nextCard">अर्को</button></div></div>
+<div class="card"><h2>फ्ल्यासकार्ड</h2><label for="cardSubject">विषय</label><select id="cardSubject"></select><div class="flash" id="flashCard" tabindex="0" role="button" aria-label="फ्ल्यासकार्ड पल्टाउनुहोस्"><div><div class="stat" id="cardHint">थिचेर उत्तर हेर्नुहोस्</div><strong id="cardText">अहिलेसम्म फ्ल्यासकार्ड छैन</strong></div></div><div class="row between" style="margin-top:12px"><button class="secondary" id="prevCard">अघिल्लो</button><span class="stat" id="cardCount">0 / 0</span><button class="primary" id="nextCard">अर्को</button></div></div>
 </section>
 <section id="notes" class="page hidden">
 <div class="card"><h2>मेरा अध्ययन नोटहरू</h2><label for="noteSubject">विषय</label><select id="noteSubject"></select><label for="noteTitle">नोटको शीर्षक</label><input id="noteTitle" placeholder="जस्तै: महत्त्वपूर्ण परिभाषाहरू"><label for="noteBody">तपाईंका नोटहरू</label><textarea id="noteBody" placeholder="आफ्नै शब्दमा छोटो सारांश लेख्नुहोस्..."></textarea><button class="primary" id="saveNote">नोट सुरक्षित गर्नुहोस्</button><div id="notesList" style="margin-top:16px"></div></div>
 </section>
 <section id="manage" class="page hidden">
 <div class="grid">
-<div class="card"><h2>क्विजमा प्रश्न थप्नुहोस्</h2><form id="questionForm"><label for="qSubject">विषय</label><input id="qSubject" placeholder="e.g. Science" required><label for="qText">प्रश्न</label><textarea id="qText" required placeholder="आफ्नो प्रश्न लेख्नुहोस्"></textarea><label for="qA">विकल्प क</label><input id="qA" required><label for="qB">विकल्प ख</label><input id="qB" required><label for="qC">विकल्प ग</label><input id="qC" required><label for="qD">विकल्प घ</label><input id="qD" required><label for="qAnswer">सही उत्तर</label><select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><label for="qExplain">व्याख्या (ऐच्छिक)</label><textarea id="qExplain" placeholder="यो उत्तर किन सही हो, लेख्नुहोस्"></textarea><button class="primary" type="submit">प्रश्न सुरक्षित गर्नुहोस्</button></form></div>
-<div class="card"><h2>फ्ल्यासकार्ड थप्नुहोस्</h2><form id="cardForm"><label for="fSubject">विषय</label><input id="fSubject" required placeholder="e.g. English"><label for="fFront">Front / प्रश्न</label><textarea id="fFront" required></textarea><label for="fBack">पछाडिको भाग / उत्तर</label><textarea id="fBack" required></textarea><button class="primary" type="submit">फ्ल्यासकार्ड सुरक्षित गर्नुहोस्</button></form><div class="notice">तपाईंको प्रश्नs, notes and flashcards are saved on this device in this browser.</div></div>
+<div class="card"><h2>क्विजमा प्रश्न थप्नुहोस्</h2><form id="questionForm"><label for="qSubject">विषय</label><input id="qSubject" placeholder="जस्तै: विज्ञान" required><label for="qText">प्रश्न</label><textarea id="qText" required placeholder="आफ्नो प्रश्न लेख्नुहोस्"></textarea><label for="qA">विकल्प क</label><input id="qA" required><label for="qB">विकल्प ख</label><input id="qB" required><label for="qC">विकल्प ग</label><input id="qC" required><label for="qD">विकल्प घ</label><input id="qD" required><label for="qAnswer">सही उत्तर</label><select id="qAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select><label for="qExplain">व्याख्या (ऐच्छिक)</label><textarea id="qExplain" placeholder="यो उत्तर किन सही हो, लेख्नुहोस्"></textarea><button class="primary" type="submit">प्रश्न सुरक्षित गर्नुहोस्</button></form></div>
+<div class="card"><h2>फ्ल्यासकार्ड थप्नुहोस्</h2><form id="cardForm"><label for="fSubject">विषय</label><input id="fSubject" required placeholder="जस्तै: अंग्रेजी"><label for="fFront">अगाडिको भाग / प्रश्न</label><textarea id="fFront" required></textarea><label for="fBack">पछाडिको भाग / उत्तर</label><textarea id="fBack" required></textarea><button class="primary" type="submit">फ्ल्यासकार्ड सुरक्षित गर्नुहोस्</button></form><div class="notice">तपाईंका प्रश्न, नोट र फ्ल्यासकार्ड यही उपकरणको ब्राउजरमा सुरक्षित हुन्छन्।</div></div>
 </div>
-<div class="card" style="margin-top:14px"><div class="row between"><h2>तपाईंको प्रश्न bank</h2><button class="danger" id="resetData">फेरि सुरु all app data</button></div><div id="questionList" class="muted">Loading questions...</div><hr style="border-color:var(--line);margin:18px 0"><h3>डाटा सुरक्षित र पुनःस्थापना</h3><p class="stat">फोन परिवर्तन गर्नुअघि वा ब्राउजरको डाटा हटाउनुअघि ब्याकअप डाउनलोड गर्नुहोस्। पछि त्यही फाइलबाट डाटा फर्काउन सकिन्छ।</p><div class="row"><button class="secondary" id="exportData">ब्याकअप डाउनलोड</button><button class="secondary" id="importDataButton">ब्याकअप फर्काउनुहोस्</button><input id="importDataFile" type="file" accept="application/json,.json" hidden></div><div class="stat" id="backupStatus" aria-live="polite"></div></div>
+<div class="card" style="margin-top:14px"><div class="row between"><h2>तपाईंको प्रश्न bank</h2><button class="danger" id="resetData">सबै एप डाटा मेटाउनुहोस्</button></div><div id="questionList" class="muted">प्रश्नहरू लोड हुँदैछन्...</div><hr style="border-color:var(--line);margin:18px 0"><h3>डाटा सुरक्षित र पुनःस्थापना</h3><p class="stat">फोन परिवर्तन गर्नुअघि वा ब्राउजरको डाटा हटाउनुअघि ब्याकअप डाउनलोड गर्नुहोस्। पछि त्यही फाइलबाट डाटा फर्काउन सकिन्छ।</p><div class="row"><button class="secondary" id="exportData">ब्याकअप डाउनलोड</button><button class="secondary" id="importDataButton">ब्याकअप फर्काउनुहोस्</button><input id="importDataFile" type="file" accept="application/json,.json" hidden></div><div class="stat" id="backupStatus" aria-live="polite"></div></div>
 </section>
 <div class="footer">Smart Study & Quiz · तपाईंको अध्ययन डाटा यही उपकरणमा सुरक्षित रहन्छ।</div>
 </main>
 <script>
 const starter=[
-{subject:"General Knowledge",q:"रातो ग्रह भनेर कुन ग्रहलाई चिनिन्छ?",options:["Venus","Mars","Jupiter","Mercury"],answer:1,explain:"मङ्गल ग्रहको सतहमा फलामयुक्त धुलो भएकाले यसलाई रातो ग्रह भनिन्छ।"},
-{subject:"General Knowledge",q:"अधिवर्षमा कति दिन हुन्छन्?",options:["365","366","364","360"],answer:1,explain:"अधिवर्षमा ३६६ दिन हुन्छन्।"},
-{subject:"English",q:"‘Child’ शब्दको सही बहुवचन कुन हो?",options:["Childs","Childes","Children","Childrens"],answer:2,explain:"Child को बहुवचन Children हो।"},
-{subject:"Science",q:"बिरुवाको कुन भागले माटोबाट मुख्य रूपमा पानी सोस्छ?",options:["Flower","Roots","Leaves","Fruit"],answer:1,explain:"जराले माटोबाट पानी र खनिज पदार्थ सोस्छन्।"}
+{subject:"सामान्य ज्ञान",q:"रातो ग्रह भनेर कुन ग्रहलाई चिनिन्छ?",options:["शुक्र","मङ्गल","बृहस्पति","बुध"],answer:1,explain:"मङ्गल ग्रहको सतहमा फलामयुक्त धुलो भएकाले यसलाई रातो ग्रह भनिन्छ।"},
+{subject:"सामान्य ज्ञान",q:"अधिवर्षमा कति दिन हुन्छन्?",options:["365","366","364","360"],answer:1,explain:"अधिवर्षमा ३६६ दिन हुन्छन्।"},
+{subject:"अंग्रेजी",q:"‘Child’ शब्दको सही बहुवचन कुन हो?",options:["Childs","Childes","Children","Childrens"],answer:2,explain:"Child को बहुवचन Children हो।"},
+{subject:"विज्ञान",q:"बिरुवाको कुन भागले माटोबाट मुख्य रूपमा पानी सोस्छ?",options:["Flower","Roots","Leaves","Fruit"],answer:1,explain:"जराले माटोबाट पानी र खनिज पदार्थ सोस्छन्।"}
 ];
-const defaults={questions:starter,cards:[{subject:"English",front:"नाम भनेको के हो?",back:"व्यक्ति, स्थान, वस्तु वा भावको नाम जनाउने शब्दलाई नाम भनिन्छ।"},{subject:"Science",front:"जराले के सोस्छन्?",back:"जराले माटोबाट पानी र खनिज पदार्थ सोस्छन्।"}],notes:[],stats:{answered:0,correct:0,activity:[]}};
+const defaults={questions:starter,cards:[{subject:"अंग्रेजी",front:"नाम भनेको के हो?",back:"व्यक्ति, स्थान, वस्तु वा भावको नाम जनाउने शब्दलाई नाम भनिन्छ।"},{subject:"विज्ञान",front:"जराले के सोस्छन्?",back:"जराले माटोबाट पानी र खनिज पदार्थ सोस्छन्।"}],notes:[],stats:{answered:0,correct:0,activity:[]}};
 let data;try{data=JSON.parse(localStorage.getItem("smartStudyData"))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
-function save(){try{localStorage.setItem("smartStudyData",JSON.stringify(data));renderStats();renderSubjects();renderQuestionList();renderNotes();refreshAnswerLibraryCount();return true}catch(e){alert("Could not save data. Please download a backup and free some browser storage.");return false}}
+function save(){try{localStorage.setItem("smartStudyData",JSON.stringify(data));renderStats();renderSubjects();renderQuestionList();renderNotes();refreshAnswerLibraryCount();return true}catch(e){alert("डाटा सुरक्षित हुन सकेन। ब्याकअप डाउनलोड गरेर ब्राउजरमा केही ठाउँ खाली गर्नुहोस्।");return false}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function subjects(){return [...new Set([...data.questions.map(x=>x.subject),...data.cards.map(x=>x.subject),...data.notes.map(x=>x.subject)].filter(Boolean))].sort()}
-function fillSelect(id,includeAll=false){const el=document.getElementById(id),old=el.value;const arr=subjects();el.innerHTML=(includeAll?'<option value="all">All subjects</option>':'')+arr.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");if(old&&[...el.options].some(o=>o.value===old))el.value=old}
+function fillSelect(id,includeAll=false){const el=document.getElementById(id),old=el.value;const arr=subjects();el.innerHTML=(includeAll?'<option value="all">सबै विषय</option>':'')+arr.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");if(old&&[...el.options].some(o=>o.value===old))el.value=old}
 function renderSubjects(){["homeSubject","quizSubject","cardSubject","noteSubject"].forEach(id=>fillSelect(id,id==="quizSubject"))}
 function answerTokens(value){
   return (String(value||"").toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(t=>t.length>1);
@@ -89,10 +130,10 @@ function localAnswerSearch(query){
   const docs=[];
   data.questions.forEach((q,i)=>{
     const correct=Array.isArray(q.options)?q.options[q.answer]:"";
-    docs.push({kind:"क्विज प्रश्न",subject:q.subject||"Unsorted",title:q.q||"Saved question",body:[correct,q.explain||""].filter(Boolean).join("\n"),search:[q.q,...(q.options||[]),q.explain||"",correct].join(" "),index:i});
+    docs.push({kind:"क्विज प्रश्न",subject:q.subject||"वर्गीकरण नगरिएको",title:q.q||"Saved question",body:[correct,q.explain||""].filter(Boolean).join("\n"),search:[q.q,...(q.options||[]),q.explain||"",correct].join(" "),index:i});
   });
-  data.cards.forEach((c,i)=>docs.push({kind:"Flashcard",subject:c.subject||"Unsorted",title:c.front||"Flashcard",body:c.back||"",search:[c.front||"",c.back||""].join(" "),index:i}));
-  data.notes.forEach((n,i)=>docs.push({kind:"अध्ययन नोट",subject:n.subject||"Unsorted",title:n.title||"Untitled note",body:n.body||"",search:[n.title||"",n.subject||"",n.body||""].join(" "),index:i}));
+  data.cards.forEach((c,i)=>docs.push({kind:"Flashcard",subject:c.subject||"वर्गीकरण नगरिएको",title:c.front||"Flashcard",body:c.back||"",search:[c.front||"",c.back||""].join(" "),index:i}));
+  data.notes.forEach((n,i)=>docs.push({kind:"अध्ययन नोट",subject:n.subject||"वर्गीकरण नगरिएको",title:n.title||"शीर्षक नभएको नोट",body:n.body||"",search:[n.title||"",n.subject||"",n.body||""].join(" "),index:i}));
   return docs.map(doc=>{
     const unique=new Set(answerTokens(doc.search));
     const hits=terms.filter(t=>unique.has(t));
@@ -110,8 +151,8 @@ function renderLocalAnswers(results){
     return;
   }
   out.innerHTML='<p class="stat">भेटिएका स्रोत: '+results.length+' वटा सम्बन्धित स्रोत। यी तपाईंको उपकरणमा भएका सामग्री हुन्, नयाँ सिर्जना गरिएका तथ्य होइनन्।</p>'+results.map((r,i)=>{
-    let answer=r.body||"This saved question has no explanation. The matching source is shown below.";
-    if(r.kind==="क्विज प्रश्न"&&!r.body)answer="Correct option: "+(data.questions[r.index]?.options?.[data.questions[r.index]?.answer]||"Not recorded");
+    let answer=r.body||"यो प्रश्नसँग व्याख्या सुरक्षित गरिएको छैन। मिलेको स्रोत तल देखाइएको छ।";
+    if(r.kind==="क्विज प्रश्न"&&!r.body)answer="सही विकल्प: "+(data.questions[r.index]?.options?.[data.questions[r.index]?.answer]||"Not recorded");
     return '<article class="card" style="margin:10px 0"><div class="row between"><b>'+(i===0?'सबैभन्दा मिल्दो स्रोत':'सम्बन्धित स्रोत')+'</b><span class="stat">'+esc(r.kind)+' · '+esc(r.subject)+'</span></div><h3 style="margin-top:10px">'+esc(r.title)+'</h3><p style="white-space:pre-wrap">'+esc(answer)+'</p><div class="stat">मिलेका शब्द: '+esc(r.hits.join(", "))+'</div></article>';
   }).join("");
 }
@@ -123,7 +164,7 @@ document.getElementById("answerForm").addEventListener("submit",e=>{
 });
 function refreshAnswerLibraryCount(){
   const el=document.getElementById("answerLibraryCount");
-  if(el)el.textContent=data.questions.length+" questions · "+data.cards.length+" flashcards · "+data.notes.length+" notes stored on this device";
+  if(el)el.textContent=data.questions.length+" प्रश्न · "+data.cards.length+" फ्ल्यासकार्ड · "+data.notes.length+" नोट यस उपकरणमा सुरक्षित";
 }
 
 function renderStats(){document.getElementById("totalAnswered").textContent=data.stats.answered;document.getElementById("totalCorrect").textContent=data.stats.correct;const a=data.stats.answered?Math.round(data.stats.correct/data.stats.answered*100):0;document.getElementById("accuracy").textContent=a+"%";document.getElementById("homeProgress").style.width=a+"%";document.getElementById("progressText").textContent=a+"% accuracy across all your attempts.";const list=document.getElementById("activityList");list.innerHTML=data.stats.activity.length?data.stats.activity.slice(0,6).map(x=>"<li>"+esc(x)+"</li>").join(""):'<li class="muted">अहिलेसम्म गतिविधि छैन। पहिलो क्विज अभ्यास गर्नुहोस्।</li>'}
@@ -135,8 +176,8 @@ function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 let quiz=[],qi=0,selected=-1,locked=false;
 function startQuiz(){const s=document.getElementById("quizSubject").value;const pool=data.questions.filter(q=>s==="all"||q.subject===s);quiz=[...pool].sort(()=>Math.random()-.5).slice(0,10);qi=0;renderQuiz()}
-function renderQuiz(){const area=document.getElementById("quizArea");locked=false;selected=-1;document.getElementById("quizProgress").style.width=(quiz.length?qi/quiz.length*100:0)+"%";if(!quiz.length){area.innerHTML='<p class="muted">No questions found for this subject. Add questions in the Add प्रश्नs tab.</p>';document.getElementById("quizMeta").textContent="0 questions";return}if(qi>=quiz.length){const pct=Math.round((quiz.filter(x=>x.wasCorrect).length/quiz.length)*100);area.innerHTML='<h2>क्विज पूरा भयो! 🎉</h2><div class="big">'+pct+'%</div><p>तपाईंले '+quiz.filter(x=>x.wasCorrect).length+' out of '+quiz.length+' वटा सही मिलाउनुभयो।</p><button class="primary" onclick="startQuiz()">फेरि अभ्यास गर्नुहोस्</button>';document.getElementById("quizMeta").textContent="समाप्त";document.getElementById("quizProgress").style.width="100%";return}const q=quiz[qi];document.getElementById("quizMeta").textContent="प्रश्न "+(qi+1)+" of "+quiz.length+" · "+q.subject;area.innerHTML='<h3>'+esc(q.q)+'</h3>'+q.options.map((o,i)=>'<button class="option" data-choice="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'<div id="feedback"></div><div class="row between" style="margin-top:12px"><span class="stat">एउटा उत्तर छान्नुहोस्</span><button class="primary" id="nextQuestion" disabled>'+(qi===quiz.length-1?'नतिजा हेर्नुहोस्':'अर्को question')+'</button></div>';area.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>chooseAnswer(Number(b.dataset.choice))));document.getElementById("nextQuestion").addEventListener("click",()=>{qi++;renderQuiz()})}
-function chooseAnswer(i){if(locked)return;locked=true;const q=quiz[qi],ok=i===q.answer;q.wasCorrect=ok;data.stats.answered++;if(ok)data.stats.correct++;data.stats.activity.unshift((ok?"Correct":"Review")+": "+q.subject+" quiz question");data.stats.activity=data.stats.activity.slice(0,12);document.querySelectorAll("[data-choice]").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");if(j===i&&!ok)b.classList.add("wrong")});document.getElementById("feedback").innerHTML='<div class="notice">'+(ok?"सही उत्तर! राम्रो गर्नुभयो।":"मिलेको छैन। सही उत्तर हो: "+String.fromCharCode(65+q.answer)+".")+(q.explain?" "+esc(q.explain):"")+'</div>';document.getElementById("nextQuestion").disabled=false;save()}
+function renderQuiz(){const area=document.getElementById("quizArea");locked=false;selected=-1;document.getElementById("quizProgress").style.width=(quiz.length?qi/quiz.length*100:0)+"%";if(!quiz.length){area.innerHTML='<p class="muted">यो विषयमा प्रश्न भेटिएन। प्रश्न थप्नुहोस् भन्ने भागबाट प्रश्न थप्नुहोस्।</p>';document.getElementById("quizMeta").textContent="० प्रश्न";return}if(qi>=quiz.length){const pct=Math.round((quiz.filter(x=>x.wasCorrect).length/quiz.length)*100);area.innerHTML='<h2>क्विज पूरा भयो! 🎉</h2><div class="big">'+pct+'%</div><p>तपाईंले '+quiz.filter(x=>x.wasCorrect).length+' out of '+quiz.length+' वटा सही मिलाउनुभयो।</p><button class="primary" onclick="startQuiz()">फेरि अभ्यास गर्नुहोस्</button>';document.getElementById("quizMeta").textContent="समाप्त";document.getElementById("quizProgress").style.width="100%";return}const q=quiz[qi];document.getElementById("quizMeta").textContent="प्रश्न "+(qi+1)+" मध्ये "+quiz.length+" · "+q.subject;area.innerHTML='<h3>'+esc(q.q)+'</h3>'+q.options.map((o,i)=>'<button class="option" data-choice="'+i+'">'+['क','ख','ग','घ'][i]+'. '+esc(o)+'</button>').join("")+'<div id="feedback"></div><div class="row between" style="margin-top:12px"><span class="stat">एउटा उत्तर छान्नुहोस्</span><button class="primary" id="nextQuestion" disabled>'+(qi===quiz.length-1?'नतिजा हेर्नुहोस्':'अर्को question')+'</button></div>';area.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>chooseAnswer(Number(b.dataset.choice))));document.getElementById("nextQuestion").addEventListener("click",()=>{qi++;renderQuiz()})}
+function chooseAnswer(i){if(locked)return;locked=true;const q=quiz[qi],ok=i===q.answer;q.wasCorrect=ok;data.stats.answered++;if(ok)data.stats.correct++;data.stats.activity.unshift((ok?"Correct":"Review")+": "+q.subject+" quiz question");data.stats.activity=data.stats.activity.slice(0,12);document.querySelectorAll("[data-choice]").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");if(j===i&&!ok)b.classList.add("wrong")});document.getElementById("feedback").innerHTML='<div class="notice">'+(ok?"सही उत्तर! राम्रो गर्नुभयो।":"मिलेको छैन। सही उत्तर हो: "+['क','ख','ग','घ'][q.answer]+".")+(q.explain?" "+esc(q.explain):"")+'</div>';document.getElementById("nextQuestion").disabled=false;save()}
 document.getElementById("newQuiz").addEventListener("click",startQuiz);document.getElementById("startHomeQuiz").addEventListener("click",()=>{document.getElementById("quizSubject").value=document.getElementById("homeSubject").value;showPage("quiz");startQuiz()});
 let cardIndex=0,flipped=false;
 function currentCards(){const s=document.getElementById("cardSubject").value;return data.cards.filter(c=>!s||c.subject===s)}
@@ -146,7 +187,7 @@ document.getElementById("flashCard").addEventListener("click",flipCard);document
 document.getElementById("saveNote").addEventListener("click",()=>{const body=document.getElementById("noteBody").value.trim();if(!body)return alert("पहिले नोट लेख्नुहोस्।");data.notes.unshift({subject:document.getElementById("noteSubject").value||"General",title:document.getElementById("noteTitle").value.trim(),body});document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";save()});
 document.getElementById("questionForm").addEventListener("submit",e=>{e.preventDefault();data.questions.push({subject:document.getElementById("qSubject").value.trim(),q:document.getElementById("qText").value.trim(),options:["qA","qB","qC","qD"].map(id=>document.getElementById(id).value.trim()),answer:Number(document.getElementById("qAnswer").value),explain:document.getElementById("qExplain").value.trim()});e.target.reset();save();alert("प्रश्न saved!")});
 document.getElementById("cardForm").addEventListener("submit",e=>{e.preventDefault();data.cards.push({subject:document.getElementById("fSubject").value.trim(),front:document.getElementById("fFront").value.trim(),back:document.getElementById("fBack").value.trim()});e.target.reset();save();showCard();alert("फ्ल्यासकार्ड सुरक्षित भयो!")});
-document.getElementById("resetData").addEventListener("click",()=>{if(confirm("Delete all your questions, notes, flashcards and progress? Download a backup first if you may need them.")){data=JSON.parse(JSON.stringify(defaults));save();showCard();alert("एपको डाटा मेटाइयो।")}});
+document.getElementById("resetData").addEventListener("click",()=>{if(confirm("के तपाईं सबै प्रश्न, नोट, फ्ल्यासकार्ड र प्रगति मेटाउन चाहनुहुन्छ? आवश्यक पर्न सक्छ भने पहिले ब्याकअप डाउनलोड गर्नुहोस्।")){data=JSON.parse(JSON.stringify(defaults));save();showCard();alert("एपको डाटा मेटाइयो।")}});
 document.getElementById("exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({app:"Smart Study & Quiz",version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="smart-study-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);document.getElementById("backupStatus").textContent="ब्याकअप डाउनलोड भयो। सुरक्षित ठाउँमा राख्नुहोस्।"});
 document.getElementById("importDataButton").addEventListener("click",()=>document.getElementById("importDataFile").click());
 document.getElementById("importDataFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.questions)||!Array.isArray(incoming.cards)||!Array.isArray(incoming.notes)||!incoming.stats||typeof incoming.stats.answered!=="number"||typeof incoming.stats.correct!=="number")throw new Error("Invalid backup");if(!confirm("Restore this backup? It will replace the data currently saved in this browser."))return;data={questions:incoming.questions,cards:incoming.cards,notes:incoming.notes,stats:{answered:incoming.stats.answered,correct:incoming.stats.correct,activity:Array.isArray(incoming.stats.activity)?incoming.stats.activity:[]}};if(save()){showCard();document.getElementById("backupStatus").textContent="ब्याकअप सफलतापूर्वक फर्काइयो।"}}catch(err){alert("यो स्मार्ट अध्ययन एपको मान्य ब्याकअप फाइल होइन।");}finally{e.target.value=""}});
