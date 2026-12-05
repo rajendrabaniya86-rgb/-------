@@ -1,4 +1,4 @@
-name: Validate and deploy Smart Study & Quiz
+name: Validate Offline Smart Study & Quiz
 
 on:
   push:
@@ -7,12 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   validate:
@@ -24,7 +18,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate app files
+      - name: Run offline app smoke tests
         run: python -m unittest discover -s tests -p 'test*.py' -v
       - name: Check JavaScript syntax
         run: |
@@ -52,25 +46,8 @@ jobs:
           parser = Scripts()
           parser.feed(Path("index.html").read_text(encoding="utf-8"))
           for number, script in enumerate(parser.parts, 1):
-              Path(f"/tmp/app-{number}.js").write_text(script, encoding="utf-8")
-              subprocess.run(["node", "--check", f"/tmp/app-{number}.js"], check=True)
+              path = Path(f"/tmp/app-{number}.js")
+              path.write_text(script, encoding="utf-8")
+              subprocess.run(["node", "--check", str(path)], check=True)
           print(f"Validated {len(parser.parts)} inline script(s).")
           PY
-  deploy:
-    needs: validate
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy site
-        id: deployment
-        uses: actions/deploy-pages@v4
