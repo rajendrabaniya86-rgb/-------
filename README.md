@@ -40,3 +40,6 @@ Questions, notes, flashcards and progress are stored in the browser's local stor
 - `.github/workflows/deploy.yml`: repository code validation only; it does not deploy a website
 
 GitHub Actions validation requires internet on GitHub's runner, but it is only a development check. It is not required to run the app offline.
+
+
+The answer finder supports Unicode text matching, including Devanagari-script study content, using keywords present in the saved source.
