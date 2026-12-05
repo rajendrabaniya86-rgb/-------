@@ -1,6 +1,6 @@
 # Smart Study & Quiz
 
-A mobile-friendly, installable study and quiz app. It runs as a static website and does not need a server, account, API key, or build step.
+A mobile-friendly, offline-first study and quiz app. No login, signup, account, server, API key, cloud database, or internet connection is required while using the downloaded app.
 
 ## Features
 
@@ -11,31 +11,32 @@ A mobile-friendly, installable study and quiz app. It runs as a static website a
 - Accuracy and recent activity tracking
 - 25-minute focus timer
 - Download and restore a JSON backup
-- Installable Progressive Web App (PWA) with offline app-shell caching
+- Optional PWA install and offline app-shell cache when first opened over HTTPS
 - Responsive layout for phones, tablets and desktops
-- Automated smoke tests and GitHub Pages deployment workflow
+- Automated smoke tests and JavaScript syntax checks
 
-## Run locally
+## Offline use
 
-Open `index.html` in a modern browser. For service-worker/offline and install support, serve the folder over localhost or HTTPS rather than opening the file directly.
+The app itself uses only local HTML, CSS and JavaScript. It has no external scripts, stylesheets, libraries, APIs, or network requests in its main app code.
 
-## Publish with GitHub Pages
+To use it without internet:
+1. Download the repository as a ZIP while online and extract it on your device, or save the app files locally.
+2. Open `index.html` in a modern browser.
+3. Use Quiz, Flashcards, Notes, Add Questions and the focus timer without internet.
 
-The repository includes `.github/workflows/deploy.yml`. First, open **Settings → Pages** in this repository and set **Build and deployment → Source** to **GitHub Actions**. This one-time setting must be enabled by the repository owner. Then each push to `main` validates the app and deploys it with GitHub Actions. Check the **Actions** tab for the deployment result.
-
-After a successful deployment, GitHub Actions prints the live site URL in the deployment job's environment.
+If you use the installable PWA route, open the app once over HTTPS while online so the service worker can cache the app shell. After that, the cached app can open offline. The service worker is not available when opening a local `file://` HTML file, but the study app itself still works from its local files.
 
 ## Data and privacy
 
-Questions, notes, flashcards and progress are saved in the browser's local storage on the current device and browser. They are not uploaded to GitHub or synced between devices. Clearing browser data can erase them. Use **Add Questions → Backup and restore → Download backup** regularly, and use **Restore backup** on the same or another device to recover your data.
-
-This is a static client-side app. It does not currently provide cloud accounts, multi-device sync, teacher dashboards, or a server-side database.
+Questions, notes, flashcards and progress are stored in the browser's local storage on the current device and browser. They are not sent to a server and do not sync between devices. Clearing browser data may erase them. Use **Add Questions → Backup and restore → Download backup** regularly, and use **Restore backup** to recover data from a JSON backup.
 
 ## Project files
 
-- `index.html`: app interface and client-side logic
+- `index.html`: app interface and all study features
 - `manifest.webmanifest`: install metadata
-- `sw.js`: offline app-shell service worker
+- `sw.js`: optional offline app-shell cache for HTTPS/PWA use
 - `icon.svg`: app icon
-- `tests/smoke_test.py`: basic automated checks
-- `.github/workflows/deploy.yml`: validation and Pages deployment
+- `tests/test_smoke.py`: automated smoke tests
+- `.github/workflows/deploy.yml`: repository code validation only; it does not deploy a website
+
+GitHub Actions validation requires internet on GitHub's runner, but it is only a development check. It is not required to run the app offline.
