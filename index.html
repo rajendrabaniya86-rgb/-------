@@ -22,7 +22,7 @@ label{display:block;font-size:.9rem;color:var(--muted);margin:12px 0 5px}input,s
 <header><h1>📘 Smart Study & Quiz</h1><p>Learn a little every day. Track your progress. Keep improving.</p></header>
 <main>
 <nav class="tabs" aria-label="Main navigation">
-<button class="tab active" data-page="home">Home</button><button class="tab" data-page="quiz">Quiz</button><button class="tab" data-page="cards">Flashcards</button><button class="tab" data-page="notes">My Notes</button><button class="tab" data-page="manage">Add Questions</button>
+<button class="tab active" data-page="home">Home</button><button class="tab" data-page="answer">Offline AI</button><button class="tab" data-page="quiz">Quiz</button><button class="tab" data-page="cards">Flashcards</button><button class="tab" data-page="notes">My Notes</button><button class="tab" data-page="manage">Add Questions</button>
 </nav>
 <section id="home" class="page">
 <div class="grid">
@@ -35,6 +35,18 @@ label{display:block;font-size:.9rem;color:var(--muted);margin:12px 0 5px}input,s
 <div class="card"><h2>Quick study timer</h2><div class="big" id="timerDisplay">25:00</div><div class="row"><button class="primary" id="timerStart">Start</button><button class="secondary" id="timerPause">Pause</button><button class="secondary" id="timerReset">Reset</button></div><p class="stat">A simple focus timer. Keep your phone nearby only when needed.</p></div>
 </div>
 <div class="card" style="margin-top:14px"><h2>Recent activity</h2><ul class="list" id="activityList"><li class="muted">No activity yet. Try your first quiz.</li></ul></div>
+</section>
+<section id="answer" class="page hidden">
+<div class="card">
+<h2>🤖 Offline AI Answer Finder</h2>
+<p class="muted">Ask a question. I will search your saved questions, correct answers, explanations, flashcards and notes on this device. Answers are taken only from your stored study material.</p>
+<form id="answerForm">
+<label for="answerQuery">Your question</label>
+<textarea id="answerQuery" required placeholder="Type a question using words from your notes or study material..."></textarea>
+<div class="row between" style="margin-top:10px"><span class="stat" id="answerLibraryCount">Searching your local study library</span><button class="primary" type="submit">Find answer</button></div>
+</form>
+<div id="answerResults" aria-live="polite" style="margin-top:16px"><p class="muted">Your answer and its source will appear here.</p></div>
+</div>
 </section>
 <section id="quiz" class="page hidden">
 <div class="card"><div class="row between"><div><h2>Practice quiz</h2><div class="stat" id="quizMeta">Choose a subject to begin.</div></div><button class="secondary" id="newQuiz">New quiz</button></div><label for="quizSubject">Subject</label><select id="quizSubject"></select><div class="progress"><span id="quizProgress"></span></div><div id="quizArea"><p class="muted">Select a subject and press New quiz.</p></div></div>
@@ -63,11 +75,57 @@ const starter=[
 ];
 const defaults={questions:starter,cards:[{subject:"English",front:"What is a noun?",back:"A noun is a word used as the name of a person, place, thing or idea."},{subject:"Science",front:"What do roots absorb?",back:"Roots absorb water and minerals from the soil."}],notes:[],stats:{answered:0,correct:0,activity:[]}};
 let data;try{data=JSON.parse(localStorage.getItem("smartStudyData"))||structuredClone(defaults)}catch(e){data=JSON.parse(JSON.stringify(defaults))}
-function save(){try{localStorage.setItem("smartStudyData",JSON.stringify(data));renderStats();renderSubjects();renderQuestionList();renderNotes();return true}catch(e){alert("Could not save data. Please download a backup and free some browser storage.");return false}}
+function save(){try{localStorage.setItem("smartStudyData",JSON.stringify(data));renderStats();renderSubjects();renderQuestionList();renderNotes();refreshAnswerLibraryCount();return true}catch(e){alert("Could not save data. Please download a backup and free some browser storage.");return false}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function subjects(){return [...new Set([...data.questions.map(x=>x.subject),...data.cards.map(x=>x.subject),...data.notes.map(x=>x.subject)].filter(Boolean))].sort()}
 function fillSelect(id,includeAll=false){const el=document.getElementById(id),old=el.value;const arr=subjects();el.innerHTML=(includeAll?'<option value="all">All subjects</option>':'')+arr.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");if(old&&[...el.options].some(o=>o.value===old))el.value=old}
 function renderSubjects(){["homeSubject","quizSubject","cardSubject","noteSubject"].forEach(id=>fillSelect(id,id==="quizSubject"))}
+function answerTokens(value){
+  return (String(value||"").toLocaleLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[]).filter(t=>t.length>1);
+}
+function localAnswerSearch(query){
+  const terms=[...new Set(answerTokens(query))];
+  if(!terms.length)return [];
+  const docs=[];
+  data.questions.forEach((q,i)=>{
+    const correct=Array.isArray(q.options)?q.options[q.answer]:"";
+    docs.push({kind:"Quiz question",subject:q.subject||"Unsorted",title:q.q||"Saved question",body:[correct,q.explain||""].filter(Boolean).join("\\n"),search:[q.q,...(q.options||[]),q.explain||"",correct].join(" "),index:i});
+  });
+  data.cards.forEach((c,i)=>docs.push({kind:"Flashcard",subject:c.subject||"Unsorted",title:c.front||"Flashcard",body:c.back||"",search:[c.front||"",c.back||""].join(" "),index:i}));
+  data.notes.forEach((n,i)=>docs.push({kind:"Study note",subject:n.subject||"Unsorted",title:n.title||"Untitled note",body:n.body||"",search:[n.title||"",n.subject||"",n.body||""].join(" "),index:i}));
+  return docs.map(doc=>{
+    const unique=new Set(answerTokens(doc.search));
+    const hits=terms.filter(t=>unique.has(t));
+    const coverage=hits.length/terms.length;
+    const phrase=String(doc.search).toLocaleLowerCase().includes(String(query).trim().toLocaleLowerCase());
+    const score=coverage+(phrase?0.8:0);
+    return {...doc,score,coverage,hits};
+  }).filter(d=>d.coverage>=Math.min(0.5,1/terms.length)||d.score>=0.8)
+    .sort((a,b)=>b.score-a.score||b.coverage-a.coverage).slice(0,4);
+}
+function renderLocalAnswers(results){
+  const out=document.getElementById("answerResults");
+  if(!results.length){
+    out.innerHTML='<div class="notice">I could not find an answer in your saved study material. Try different keywords, or add the relevant lesson, note, question or flashcard first. I will not make up an answer.</div>';
+    return;
+  }
+  out.innerHTML='<p class="stat">Found '+results.length+' relevant saved source(s). These are matches from your device, not newly generated facts.</p>'+results.map((r,i)=>{
+    let answer=r.body||"This saved question has no explanation. The matching source is shown below.";
+    if(r.kind==="Quiz question"&&!r.body)answer="Correct option: "+(data.questions[r.index]?.options?.[data.questions[r.index]?.answer]||"Not recorded");
+    return '<article class="card" style="margin:10px 0"><div class="row between"><b>'+(i===0?'Best match':'Related source')+'</b><span class="stat">'+esc(r.kind)+' · '+esc(r.subject)+'</span></div><h3 style="margin-top:10px">'+esc(r.title)+'</h3><p style="white-space:pre-wrap">'+esc(answer)+'</p><div class="stat">Matched words: '+esc(r.hits.join(", "))+'</div></article>';
+  }).join("");
+}
+document.getElementById("answerForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const query=document.getElementById("answerQuery").value.trim();
+  if(!query)return;
+  renderLocalAnswers(localAnswerSearch(query));
+});
+function refreshAnswerLibraryCount(){
+  const el=document.getElementById("answerLibraryCount");
+  if(el)el.textContent=data.questions.length+" questions · "+data.cards.length+" flashcards · "+data.notes.length+" notes stored on this device";
+}
+
 function renderStats(){document.getElementById("totalAnswered").textContent=data.stats.answered;document.getElementById("totalCorrect").textContent=data.stats.correct;const a=data.stats.answered?Math.round(data.stats.correct/data.stats.answered*100):0;document.getElementById("accuracy").textContent=a+"%";document.getElementById("homeProgress").style.width=a+"%";document.getElementById("progressText").textContent=a+"% accuracy across all your attempts.";const list=document.getElementById("activityList");list.innerHTML=data.stats.activity.length?data.stats.activity.slice(0,6).map(x=>"<li>"+esc(x)+"</li>").join(""):'<li class="muted">No activity yet. Try your first quiz.</li>'}
 function renderQuestionList(){const el=document.getElementById("questionList");el.innerHTML=data.questions.map((q,i)=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>'+esc(q.subject)+'</b> · '+esc(q.q)+' <button class="danger" style="float:right;padding:5px 9px" onclick="deleteQuestion('+i+')">Delete</button></div>').join("")||"No questions yet."}
 function deleteQuestion(i){data.questions.splice(i,1);save()}
@@ -93,7 +151,7 @@ document.getElementById("exportData").addEventListener("click",()=>{const blob=n
 document.getElementById("importDataButton").addEventListener("click",()=>document.getElementById("importDataFile").click());
 document.getElementById("importDataFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.questions)||!Array.isArray(incoming.cards)||!Array.isArray(incoming.notes)||!incoming.stats||typeof incoming.stats.answered!=="number"||typeof incoming.stats.correct!=="number")throw new Error("Invalid backup");if(!confirm("Restore this backup? It will replace the data currently saved in this browser."))return;data={questions:incoming.questions,cards:incoming.cards,notes:incoming.notes,stats:{answered:incoming.stats.answered,correct:incoming.stats.correct,activity:Array.isArray(incoming.stats.activity)?incoming.stats.activity:[]}};if(save()){showCard();document.getElementById("backupStatus").textContent="Backup restored successfully."}}catch(err){alert("This file is not a valid Smart Study backup.");}finally{e.target.value=""}});
 let seconds=1500,tick=null;function timerPaint(){document.getElementById("timerDisplay").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}document.getElementById("timerStart").addEventListener("click",()=>{if(tick)return;tick=setInterval(()=>{if(seconds>0){seconds--;timerPaint()}else{clearInterval(tick);tick=null;alert("Focus session complete. Take a short break!")}},1000)});document.getElementById("timerPause").addEventListener("click",()=>{clearInterval(tick);tick=null});document.getElementById("timerReset").addEventListener("click",()=>{clearInterval(tick);tick=null;seconds=1500;timerPaint()});
-renderSubjects();renderStats();renderQuestionList();renderNotes();showCard();timerPaint();
+renderSubjects();renderStats();renderQuestionList();renderNotes();showCard();timerPaint();refreshAnswerLibraryCount();
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script>
 </body>
