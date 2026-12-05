@@ -23,12 +23,12 @@ class AppSmokeTests(unittest.TestCase):
         cls.parser.feed(HTML)
 
     def test_required_app_sections_exist(self):
-        for section in ("home", "quiz", "cards", "notes", "manage"):
+        for section in ("home", "answer", "quiz", "cards", "notes", "manage"):
             self.assertIn(f'id="{section}"', HTML)
 
     def test_required_features_exist(self):
         for feature in ("smartStudyData", "exportData", "importDataButton",
-                        "startQuiz", "flipCard", "saveNote", "timerStart"):
+                        "startQuiz", "flipCard", "saveNote", "timerStart", "localAnswerSearch", "answerForm", "answerTokens"):
             self.assertIn(feature, HTML)
 
     def test_html_ids_are_unique(self):
