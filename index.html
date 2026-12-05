@@ -81,7 +81,7 @@ function subjects(){return [...new Set([...data.questions.map(x=>x.subject),...d
 function fillSelect(id,includeAll=false){const el=document.getElementById(id),old=el.value;const arr=subjects();el.innerHTML=(includeAll?'<option value="all">All subjects</option>':'')+arr.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");if(old&&[...el.options].some(o=>o.value===old))el.value=old}
 function renderSubjects(){["homeSubject","quizSubject","cardSubject","noteSubject"].forEach(id=>fillSelect(id,id==="quizSubject"))}
 function answerTokens(value){
-  return (String(value||"").toLocaleLowerCase().match(/[\\p{L}\\p{N}]+/gu)||[]).filter(t=>t.length>1);
+  return (String(value||"").toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(t=>t.length>1);
 }
 function localAnswerSearch(query){
   const terms=[...new Set(answerTokens(query))];
@@ -89,7 +89,7 @@ function localAnswerSearch(query){
   const docs=[];
   data.questions.forEach((q,i)=>{
     const correct=Array.isArray(q.options)?q.options[q.answer]:"";
-    docs.push({kind:"Quiz question",subject:q.subject||"Unsorted",title:q.q||"Saved question",body:[correct,q.explain||""].filter(Boolean).join("\\n"),search:[q.q,...(q.options||[]),q.explain||"",correct].join(" "),index:i});
+    docs.push({kind:"Quiz question",subject:q.subject||"Unsorted",title:q.q||"Saved question",body:[correct,q.explain||""].filter(Boolean).join("\n"),search:[q.q,...(q.options||[]),q.explain||"",correct].join(" "),index:i});
   });
   data.cards.forEach((c,i)=>docs.push({kind:"Flashcard",subject:c.subject||"Unsorted",title:c.front||"Flashcard",body:c.back||"",search:[c.front||"",c.back||""].join(" "),index:i}));
   data.notes.forEach((n,i)=>docs.push({kind:"Study note",subject:n.subject||"Unsorted",title:n.title||"Untitled note",body:n.body||"",search:[n.title||"",n.subject||"",n.body||""].join(" "),index:i}));
