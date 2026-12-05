@@ -1,24 +1,41 @@
 # Smart Study & Quiz
 
-A mobile-friendly, single-file study and quiz app that runs directly in a browser.
-
-## Open the app
-1. Open [index.html](./index.html) in your browser, or enable GitHub Pages for this repository.
-2. Start with the sample questions, or add your own questions and flashcards.
-3. Use the Notes section to save summaries and the focus timer to organise study sessions.
+A mobile-friendly, installable study and quiz app. It runs as a static website and does not need a server, account, API key, or build step.
 
 ## Features
-- Responsive layout for phones, tablets and computers
-- Multiple-choice practice quizzes with instant feedback and explanations
-- Add and delete your own quiz questions
+
+- Multiple-choice quizzes with instant feedback and explanations
+- Add and delete questions with four answer choices
 - Flashcards with tap-to-flip answers
 - Personal study notes
-- Quiz accuracy and activity tracking
+- Accuracy and recent activity tracking
 - 25-minute focus timer
-- Saves data locally in the current browser using localStorage
+- Download and restore a JSON backup
+- Installable Progressive Web App (PWA) with offline app-shell caching
+- Responsive layout for phones, tablets and desktops
+- Automated smoke tests and GitHub Pages deployment workflow
 
-## Important data note
-Questions, notes, flashcards and progress are stored in the browser on the device being used. They are not synced to GitHub or another device. Clearing browser data may erase them.
+## Run locally
 
-## Technology
-HTML, CSS and vanilla JavaScript. No build step or external library is required.
+Open `index.html` in a modern browser. For service-worker/offline and install support, serve the folder over localhost or HTTPS rather than opening the file directly.
+
+## Publish with GitHub Pages
+
+The repository includes `.github/workflows/deploy.yml`. On a push to `main`, it validates the app, then configures and deploys GitHub Pages using GitHub Actions. The workflow needs the repository's Pages feature and Actions permissions to be available. Check the **Actions** tab for the deployment result.
+
+After a successful deployment, GitHub Actions prints the live site URL in the deployment job's environment.
+
+## Data and privacy
+
+Questions, notes, flashcards and progress are saved in the browser's local storage on the current device and browser. They are not uploaded to GitHub or synced between devices. Clearing browser data can erase them. Use **Add Questions → Backup and restore → Download backup** regularly, and use **Restore backup** on the same or another device to recover your data.
+
+This is a static client-side app. It does not currently provide cloud accounts, multi-device sync, teacher dashboards, or a server-side database.
+
+## Project files
+
+- `index.html`: app interface and client-side logic
+- `manifest.webmanifest`: install metadata
+- `sw.js`: offline app-shell service worker
+- `icon.svg`: app icon
+- `tests/smoke_test.py`: basic automated checks
+- `.github/workflows/deploy.yml`: validation and Pages deployment
