@@ -21,7 +21,7 @@ Open `index.html` in a modern browser. For service-worker/offline and install su
 
 ## Publish with GitHub Pages
 
-The repository includes `.github/workflows/deploy.yml`. On a push to `main`, it validates the app, then configures and deploys GitHub Pages using GitHub Actions. The workflow needs the repository's Pages feature and Actions permissions to be available. Check the **Actions** tab for the deployment result.
+The repository includes `.github/workflows/deploy.yml`. First, open **Settings → Pages** in this repository and set **Build and deployment → Source** to **GitHub Actions**. This one-time setting must be enabled by the repository owner. Then each push to `main` validates the app and deploys it with GitHub Actions. Check the **Actions** tab for the deployment result.
 
 After a successful deployment, GitHub Actions prints the live site URL in the deployment job's environment.
 
